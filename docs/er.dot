@@ -1,0 +1,14 @@
+digraph G { graph [bgcolor="white",rankdir=LR,pad=.15,nodesep=.28,ranksep=.65,splines=polyline]; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#EDF3FA",color="#6D829D",margin=".13,.09"]; edge [fontname="DejaVu Sans",fontsize=10,color="#50677E",arrowsize=.6,labelfontcolor="#23364C"];clients [label="Клиенты"];
+staff [label="Сотрудники"];
+halls [label="Залы"];
+computers [label="Компьютеры"];
+bookings [label="Бронирования"];
+sessions [label="Игровые сеансы"];
+payments [label="Платежи"];
+halls -> computers [taillabel="1",headlabel="0..N",labeldistance=1.5];
+clients -> bookings [taillabel="1",headlabel="0..N",labeldistance=1.5];
+staff -> bookings [taillabel="1",headlabel="0..N",labeldistance=1.5];
+computers -> bookings [taillabel="1",headlabel="0..N",labeldistance=1.5];
+bookings -> sessions [taillabel="1",headlabel="0..1",labeldistance=1.5];
+sessions -> payments [taillabel="1",headlabel="0..1",labeldistance=1.5];
+}
